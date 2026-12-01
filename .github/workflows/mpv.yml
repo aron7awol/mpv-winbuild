@@ -254,7 +254,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: aron7awol/mpv-winbuild-cmake
-          ref: 4b13c1da6ce84070cb1088c9a0426e5506259a74
+          ref: ef9bb6964b26bcb57d110808c7de4b43b2c89806
           path: mpv-winbuild-cmake
           fetch-depth: 0
       - name: Prepare
@@ -493,8 +493,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C mpv-winbuild-cmake/src_packages/mpv rev-parse HEAD^{tree})" = "ecc91b1aace5a4f04534f4c496d4590d9e319f45"
-          test "$(git -C mpv-winbuild-cmake/src_packages/libplacebo rev-parse HEAD^{tree})" = "3da47665c03387c076d2607e157ce34526e9659e"
+          test "$(git -C mpv-winbuild-cmake/src_packages/mpv rev-parse HEAD^{tree})" = "66258a62a2550b46461a7a151c01ad8705a08a0a"
+          test "$(git -C mpv-winbuild-cmake/src_packages/libplacebo rev-parse HEAD^{tree})" = "d3f0f3ff7787af8426cacb71b8b6990455a45e58"
           test "$(git -C mpv-winbuild-cmake/src_packages/ffmpeg rev-parse HEAD)" = "a234fc1130e6b17d550371dede849918202a303a"
           for package in mpv libplacebo ffmpeg; do
             printf '%s commit=' "$package"
