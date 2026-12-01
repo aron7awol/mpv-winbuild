@@ -85,6 +85,9 @@ jobs:
       - name: Build pinned OpenCV motion helper
         shell: pwsh
         run: ./motion-flow/build.ps1 -BuildDirectory "$env:RUNNER_TEMP/cv" -OutputDirectory "$env:RUNNER_TEMP/motion-flow"
+      - name: Verify packaged forward and reverse flow
+        shell: pwsh
+        run: python ./motion-flow/test-worker.py "$env:RUNNER_TEMP/motion-flow/mpv-ht-motion-flow.dll"
       - uses: actions/upload-artifact@v7
         with:
           name: motion-flow-win64
@@ -274,7 +277,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: aron7awol/mpv-winbuild-cmake
-          ref: 8ec250c1491a84166465d981228d80e71db6ba13
+          ref: 258c216b66c513cd79c0c6fd6e42c07302953e1d
           path: mpv-winbuild-cmake
           fetch-depth: 0
       - name: Prepare
@@ -513,8 +516,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C mpv-winbuild-cmake/src_packages/mpv rev-parse HEAD^{tree})" = "af6a2f719c210f8074c9fbeb9916de18dd0e9b40"
-          test "$(git -C mpv-winbuild-cmake/src_packages/libplacebo rev-parse HEAD^{tree})" = "5bfde569a6a68bab448c3c47184b7cf3a5db1262"
+          test "$(git -C mpv-winbuild-cmake/src_packages/mpv rev-parse HEAD^{tree})" = "eadb2e1896c977645719fed5e837bb5e976d298a"
+          test "$(git -C mpv-winbuild-cmake/src_packages/libplacebo rev-parse HEAD^{tree})" = "a1b1054b0201a61751bf660f3c072b7b737e85a1"
           test "$(git -C mpv-winbuild-cmake/src_packages/ffmpeg rev-parse HEAD)" = "a234fc1130e6b17d550371dede849918202a303a"
           for package in mpv libplacebo ffmpeg; do
             printf '%s commit=' "$package"
