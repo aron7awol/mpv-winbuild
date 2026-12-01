@@ -74,6 +74,22 @@ on:
         type: boolean
 
 jobs:
+  motion_flow:
+    name: Build Windows motion flow helper
+    if: ${{ inputs.baseline_only != true }}
+    runs-on: windows-2022
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build pinned OpenCV motion helper
+        shell: pwsh
+        run: ./motion-flow/build.ps1 -BuildDirectory "$env:RUNNER_TEMP/cv" -OutputDirectory "$env:RUNNER_TEMP/motion-flow"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: motion-flow-win64
+          path: ${{ runner.temp }}/motion-flow
+          if-no-files-found: error
   dependency_baseline:
     name: Recover .72 dependency revisions
     if: ${{ inputs.baseline_only == true }}
@@ -228,7 +244,7 @@ jobs:
 
   build_mpv:
     name: Build MPV
-    needs: params
+    needs: [params, motion_flow]
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/archlinux/archlinux:base-devel
@@ -250,11 +266,15 @@ jobs:
           git config --global rebase.autoStash true
           git config --global fetch.prune true
       - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: motion-flow-win64
+          path: motion-flow-bin
       - name: Checkout toolchain
         uses: actions/checkout@v7
         with:
           repository: aron7awol/mpv-winbuild-cmake
-          ref: ef9bb6964b26bcb57d110808c7de4b43b2c89806
+          ref: 8ec250c1491a84166465d981228d80e71db6ba13
           path: mpv-winbuild-cmake
           fetch-depth: 0
       - name: Prepare
@@ -493,8 +513,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C mpv-winbuild-cmake/src_packages/mpv rev-parse HEAD^{tree})" = "66258a62a2550b46461a7a151c01ad8705a08a0a"
-          test "$(git -C mpv-winbuild-cmake/src_packages/libplacebo rev-parse HEAD^{tree})" = "d3f0f3ff7787af8426cacb71b8b6990455a45e58"
+          test "$(git -C mpv-winbuild-cmake/src_packages/mpv rev-parse HEAD^{tree})" = "af6a2f719c210f8074c9fbeb9916de18dd0e9b40"
+          test "$(git -C mpv-winbuild-cmake/src_packages/libplacebo rev-parse HEAD^{tree})" = "5bfde569a6a68bab448c3c47184b7cf3a5db1262"
           test "$(git -C mpv-winbuild-cmake/src_packages/ffmpeg rev-parse HEAD)" = "a234fc1130e6b17d550371dede849918202a303a"
           for package in mpv libplacebo ffmpeg; do
             printf '%s commit=' "$package"

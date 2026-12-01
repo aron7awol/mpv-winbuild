@@ -107,6 +107,10 @@ zip() {
     cd $gitdir/release
     for dir in ./mpv*$arch$x86_64_level*; do
         if [ -d $dir ]; then
+            if [[ "$bit" == "64" && -f "$dir/mpv.exe" ]]; then
+                cp "$gitdir/../motion-flow-bin/mpv-ht-motion-flow.dll" "$dir/" || return 1
+                cp -r "$gitdir/../motion-flow-bin/motion-flow-licenses" "$dir/" || return 1
+            fi
             7z a -m0=lzma2 -mx=9 -ms=on $dir.7z $dir/* -x!*.7z
             rm -rf $dir
         fi
