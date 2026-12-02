@@ -516,8 +516,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C mpv-winbuild-cmake/src_packages/mpv rev-parse HEAD^{tree})" = "eadb2e1896c977645719fed5e837bb5e976d298a"
-          test "$(git -C mpv-winbuild-cmake/src_packages/libplacebo rev-parse HEAD^{tree})" = "a1b1054b0201a61751bf660f3c072b7b737e85a1"
+          test "$(git -C mpv-winbuild-cmake/src_packages/mpv rev-parse HEAD^{tree})" = "c2aa01556e61b75ab235098cf24a12e22aa0820f"
+          test "$(git -C mpv-winbuild-cmake/src_packages/libplacebo rev-parse HEAD^{tree})" = "7bf3242a24c264f114405ac284be353fffd5e64a"
           test "$(git -C mpv-winbuild-cmake/src_packages/ffmpeg rev-parse HEAD)" = "a234fc1130e6b17d550371dede849918202a303a"
           for package in mpv libplacebo ffmpeg; do
             printf '%s commit=' "$package"
