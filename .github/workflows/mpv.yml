@@ -277,7 +277,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: aron7awol/mpv-winbuild-cmake
-          ref: 258c216b66c513cd79c0c6fd6e42c07302953e1d
+          ref: 603f5f773a61570a5fb14013369dc32172a12032
           path: mpv-winbuild-cmake
           fetch-depth: 0
       - name: Prepare
